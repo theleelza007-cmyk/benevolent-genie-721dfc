@@ -351,6 +351,114 @@
       .v22-sticky-next { background: #16a34a; color: #fff; }
       .v22-sticky-next:disabled { background: #64748b; color: #e2e8f0; }
     }
+/* === V23: PC 3-Column Single-Screen Dashboard (ไม่ต้องเลื่อนทั้งหน้า) === */
+@media (min-width: 1024px) {
+  html, body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 8px 16px;
+    flex-shrink: 0;
+  }
+  .conn-bar {
+    padding: 5px 14px;
+    flex-shrink: 0;
+  }
+  .container {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .toolbar-card {
+    flex-shrink: 0;
+    margin-bottom: 8px;
+    padding: 7px 12px;
+  }
+  /* ซ่อนปุ่มรองบนคอมด้วยให้หัวเว็บโล่ง (กด ⋯ เพิ่มเติม เพื่อเปิด) */
+  .toolbar-right .v22-secondary { display: none; }
+  .toolbar-right.show-more .v22-secondary { display: inline-flex; }
+
+  .gemini-ocr-bar {
+    flex-shrink: 0;
+    margin-bottom: 8px !important;
+    padding: 6px 10px;
+  }
+
+  /* แบ่ง 3 คอลัมน์เต็มหน้าจอ */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 38% 34% 28%;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .col-left {
+    position: static;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  .col-right {
+    display: contents; /* ให้กล่องรายการและตารางรายช่องขยับไปเป็นคอลัมน์ที่ 2 และ 3 */
+  }
+  .v22-card-scan,
+  .v22-card-list,
+  .v22-card-compare {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 10px 12px;
+  }
+  /* ให้รายการใน Excel เลื่อนอิสระในคอลัมน์กลาง */
+  .v22-card-list {
+    overflow: hidden;
+  }
+  .v22-card-list .sack-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  /* ย่อระยะห่างในตารางเทียบรายช่องให้เห็นครบในหน้าเดียว */
+  .v22-card-compare .compare-table th,
+  .v22-card-compare .compare-table td {
+    padding: 6px 8px;
+    font-size: 0.84rem;
+  }
+  .v22-card-compare .compare-table input[type="text"] {
+    padding: 5px 8px;
+    font-size: 0.86rem;
+  }
+  .v22-card-compare .section-head {
+    margin-bottom: 6px;
+  }
+  /* สกรอลล์บาร์บางๆ สวยๆ */
+  .v22-card-scan::-webkit-scrollbar,
+  .v22-card-list .sack-list::-webkit-scrollbar,
+  .v22-card-compare::-webkit-scrollbar {
+    width: 6px;
+  }
+  .v22-card-scan::-webkit-scrollbar-thumb,
+  .v22-card-list .sack-list::-webkit-scrollbar-thumb,
+  .v22-card-compare::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+  }
+}
+
   </style>
 </head>
 <body data-v22-tab="scan">
