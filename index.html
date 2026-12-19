@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link id="pwaIconLink" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f172a'/%3E%3Crect x='36' y='44' width='108' height='104' rx='18' fill='%230f766e'/%3E%3Cpath d='M62 96l18 18 38-38' stroke='%23ffffff' stroke-width='12' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link id="pwaManifestLink" rel="manifest" href="" />
-  <title>Sack Check V22 — Mobile-First + Gemini AI OCR</title>
+  <title>Sack Check V23.2 — Mobile-First + PC 3-Column + Gemini AI OCR</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
@@ -278,7 +278,7 @@
     .suggest-item { width: 100%; text-align: left; background: #fff; border: 1px solid transparent; border-radius: 8px; padding: 8px 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .suggest-item:hover { background: #f0fdfa; border-color: #99f6e4; }
     .suggest-hl { background: #fef08a; color: #713f12; padding: 0 3px; border-radius: 4px; }
-    .suggest-badge { background: #0f766e; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .suggest-badge { background: #0f766e; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
     .suggest-badge.done { background: #16a34a; }
     .filter-pills-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .compare-table-wrap { width: 100%; overflow-x: auto; }
@@ -351,119 +351,74 @@
       .v22-sticky-next { background: #16a34a; color: #fff; }
       .v22-sticky-next:disabled { background: #64748b; color: #e2e8f0; }
     }
-/* === V23: PC 3-Column Single-Screen Dashboard (ไม่ต้องเลื่อนทั้งหน้า) === */
-@media (min-width: 1024px) {
-  html, body {
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  header {
-    padding: 8px 16px;
-    flex-shrink: 0;
-  }
-  .conn-bar {
-    padding: 5px 14px;
-    flex-shrink: 0;
-  }
-  .container {
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 8px 12px 10px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .toolbar-card {
-    flex-shrink: 0;
-    margin-bottom: 8px;
-    padding: 7px 12px;
-  }
-  /* ซ่อนปุ่มรองบนคอมด้วยให้หัวเว็บโล่ง (กด ⋯ เพิ่มเติม เพื่อเปิด) */
-  .toolbar-right .v22-secondary { display: none; }
-  .toolbar-right.show-more .v22-secondary { display: inline-flex; }
 
-  .gemini-ocr-bar {
-    flex-shrink: 0;
-    margin-bottom: 8px !important;
-    padding: 6px 10px;
-  }
+    /* === V23: PC 3-Column Single-Screen Dashboard === */
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      header { padding: 8px 16px; flex-shrink: 0; }
+      .conn-bar { padding: 5px 14px; flex-shrink: 0; }
+      .container {
+        flex: 1; min-height: 0; width: 100%; max-width: 100%;
+        margin: 0; padding: 8px 12px 10px;
+        display: flex; flex-direction: column; overflow: hidden;
+      }
+      .toolbar-card { flex-shrink: 0; margin-bottom: 8px; padding: 7px 12px; }
+      .toolbar-right .v22-secondary { display: none; }
+      .toolbar-right.show-more .v22-secondary { display: inline-flex; }
+      .gemini-ocr-bar { flex-shrink: 0; margin-bottom: 8px !important; padding: 6px 10px; }
+      .workspace {
+        flex: 1; min-height: 0;
+        display: grid; grid-template-columns: 38% 34% 28%;
+        gap: 10px; align-items: stretch;
+      }
+      .col-left { position: static; min-height: 0; height: 100%; overflow: hidden; }
+      .col-right { display: contents; }
+      .v22-card-scan, .v22-card-list, .v22-card-compare {
+        height: 100%; min-height: 0;
+        display: flex; flex-direction: column;
+        overflow-y: auto; padding: 10px 12px;
+      }
+      .v22-card-list { overflow: hidden; }
+      .v22-card-list .sack-list { flex: 1; min-height: 0; max-height: none; overflow-y: auto; padding-right: 4px; }
+      .v22-card-compare .compare-table th, .v22-card-compare .compare-table td { padding: 6px 8px; font-size: 0.84rem; }
+      .v22-card-compare .compare-table input[type="text"] { padding: 5px 8px; font-size: 0.86rem; }
+      .v22-card-compare .section-head { margin-bottom: 6px; }
+      .v22-card-scan::-webkit-scrollbar,
+      .v22-card-list .sack-list::-webkit-scrollbar,
+      .v22-card-compare::-webkit-scrollbar { width: 6px; }
+      .v22-card-scan::-webkit-scrollbar-thumb,
+      .v22-card-list .sack-list::-webkit-scrollbar-thumb,
+      .v22-card-compare::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    }
 
-  /* แบ่ง 3 คอลัมน์เต็มหน้าจอ */
-  .workspace {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 38% 34% 28%;
-    gap: 10px;
-    align-items: stretch;
-  }
-  .col-left {
-    position: static;
-    min-height: 0;
-    height: 100%;
-    overflow: hidden;
-  }
-  .col-right {
-    display: contents; /* ให้กล่องรายการและตารางรายช่องขยับไปเป็นคอลัมน์ที่ 2 และ 3 */
-  }
-  .v22-card-scan,
-  .v22-card-list,
-  .v22-card-compare {
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    padding: 10px 12px;
-  }
-  /* ให้รายการใน Excel เลื่อนอิสระในคอลัมน์กลาง */
-  .v22-card-list {
-    overflow: hidden;
-  }
-  .v22-card-list .sack-list {
-    flex: 1;
-    min-height: 0;
-    max-height: none;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
-  /* ย่อระยะห่างในตารางเทียบรายช่องให้เห็นครบในหน้าเดียว */
-  .v22-card-compare .compare-table th,
-  .v22-card-compare .compare-table td {
-    padding: 6px 8px;
-    font-size: 0.84rem;
-  }
-  .v22-card-compare .compare-table input[type="text"] {
-    padding: 5px 8px;
-    font-size: 0.86rem;
-  }
-  .v22-card-compare .section-head {
-    margin-bottom: 6px;
-  }
-  /* สกรอลล์บาร์บางๆ สวยๆ */
-  .v22-card-scan::-webkit-scrollbar,
-  .v22-card-list .sack-list::-webkit-scrollbar,
-  .v22-card-compare::-webkit-scrollbar {
-    width: 6px;
-  }
-  .v22-card-scan::-webkit-scrollbar-thumb,
-  .v22-card-list .sack-list::-webkit-scrollbar-thumb,
-  .v22-card-compare::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 999px;
-  }
-}
-
+    /* === V23.2: รายละเอียดครบในดรอปดาวน์ค้นหา === */
+    .v23-suggest-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-top: 3px;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      color: #334155;
+    }
+    .v23-suggest-tag {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+    .v23-suggest-tag strong { color: #0f172a; font-weight: 700; }
   </style>
 </head>
 <body data-v22-tab="scan">
   <header>
-    <h1>Sack Check V22 — Mobile-First + Gemini AI OCR</h1>
+    <h1>Sack Check V23.2 — Mobile-First + PC 3-Column + Gemini AI OCR</h1>
     <div class="topbar-stats">
       <div class="chip">ตรวจแล้ว: <span id="sChecked">0</span></div>
       <div class="chip">เหลือ: <span id="sRem">0</span></div>
@@ -660,7 +615,7 @@
     <button type="button" class="v22-sticky-next" id="v22StickyConfirm" onclick="confirmAndNext()" disabled>✓ ยืนยัน &amp; ถัดไป</button>
   </div>
 
-  <!-- Modals (คงครบเหมือน V21) -->
+  <!-- Modals -->
   <div id="imgModal" class="img-modal" onclick="closePhotoModal()">
     <div class="img-modal-box" onclick="event.stopPropagation()">
       <div class="img-modal-head">
@@ -777,7 +732,7 @@
   </script>
 
   <script>
-    // โค้ดหลัก V21 ที่คงไว้ทั้งหมด + ปรับ FB_DB_URL เป็น asia-southeast1
+    // โค้ดหลัก V23.2 (รวม V21 + Firebase asia-southeast1 + V23.1 Searching Banner + V23.2 Rich Search Suggest)
     const KEY = "sack_check_v9_0_state";
     const FB_DB_URL = "https://sack-check-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ROOM_KEY = "sack_check_v16_room_code";
@@ -804,6 +759,10 @@
     const getLast5 = v => { const a = normAlphaNum(v); return a.length >= 5 ? a.slice(-5) : a; };
     const escapeHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const simpleHash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+
+    function setSearchingBanner(detail = "กำลังอ่านรูปและจับคู่รายการใน Excel...") {
+      setBanner("warn", "🔍 กำลังค้นหา...", detail);
+    }
 
     function syncStickyConfirmState() {
       const sc = document.getElementById("v22StickyConfirm");
@@ -994,6 +953,7 @@
 
     async function onPhoto(e) {
       const f = e.target.files[0]; if (!f) return;
+      setSearchingBanner("กำลังเตรียมรูปและส่งให้ระบบตรวจจับ...");
       const isCamera = e.target.id === "camInput";
       const fr = new FileReader();
       fr.onload = async ev => {
@@ -1015,6 +975,7 @@
 
     async function reocrCurrentPhoto() {
       if (!lastPhotoDataUrl) return;
+      setSearchingBanner("กำลังอ่าน OCR และจับคู่ใน Excel...");
       const lang = document.getElementById("ocrLang").value || "eng";
       document.getElementById("statusText").textContent = "กำลังอ่าน OCR...";
       try {
@@ -1107,26 +1068,60 @@
       canConfirm = false;
       document.getElementById("btnConfirmNext").disabled = true;
       syncStickyConfirmState();
-      if (!entries.length) return;
+      if (!entries.length) {
+        setBanner("warn", "ไม่พบข้อมูล Excel", "กรุณาโหลดไฟล์ Excel ก่อนค้นหา");
+        return;
+      }
+
       const val = getVals();
-      const entry = entries.find(e => e.id === matchedId) || entries[0];
+      const ranked = scoreEntries(val);
+      const top = ranked[0];
+      const entry = entries.find(e => e.id === matchedId) || top?.entry || entries[0];
       const info = analyzeEntry(entry);
       const it = entry.items[0] || {};
       const map = { po: entry.po, code: it.code, lot: it.lot || "ไม่ระบุ", color: it.color, size: it.size, pcs: it.pcs };
+
+      const mismatches = [];
       Object.keys(map).forEach(k => {
         document.getElementById("e_" + k).textContent = map[k] || "-";
         const ok = k === "lot" || (val[k] && norm(val[k]) === norm(map[k]));
         document.getElementById("c_" + k).className = ok ? "cell-ok" : "cell-bad";
+        if (k !== "lot" && val[k] && !ok) {
+          mismatches.push(`${k.toUpperCase()}: อ่านได้ "${val[k]}" ≠ Excel "${map[k]}"`);
+        }
       });
+
       renderMix(entry, info, val);
       updatePoMismatchBanner();
-      if (entry.status !== "verified" && val.po && val.code && norm(val.po) === norm(entry.po) && norm(val.code) === norm(it.code)) {
+
+      const hasQuery = Boolean(val.po || val.code || val.pcs || val.color);
+      const noStrongMatch = !top || top.score <= 0;
+
+      if (hasQuery && noStrongMatch) {
+        setBanner(
+          "bad",
+          "❌ ไม่พบรายการที่ตรงใน Excel",
+          `ค้นหาจาก "${val.po || val.code || val.pcs || val.color}" แล้วไม่เจอ — ลองตรวจตัวสะกดหรือเลือกใบเองในแท็บ «รายการ»`
+        );
+        return;
+      }
+
+      if (entry.status !== "verified" && val.po && val.code && norm(val.po) === norm(entry.po) && norm(val.code) === norm(it.code) && mismatches.length === 0) {
         canConfirm = true;
         document.getElementById("btnConfirmNext").disabled = false;
         syncStickyConfirmState();
-        setBanner("ok", `✓ ตรงตาม Excel: ${entry.po}`, "กดยืนยันเพื่อบันทึกและไปใบถัดไปได้เลย");
+        setBanner("ok", `✓ พบและตรงตาม Excel: ${entry.po}`, `รวม ${info.totalPcs} PCS — กดยืนยันเพื่อบันทึกและไปใบถัดไปได้เลย`);
+        return;
+      }
+
+      if (mismatches.length) {
+        setBanner(
+          "bad",
+          `⚠️ พบ ${entry.po} แต่ข้อมูลไม่ตรง`,
+          `<ul class="diff-list">${mismatches.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul>`
+        );
       } else {
-        setBanner("warn", `กำลังเทียบ: ${entry.po}`, "ตรวจสอบช่องสีแดง หรือกด «✓ ตรงตามรูป» เพื่อปิดใบนี้");
+        setBanner("warn", `กำลังเทียบ: ${entry.po}`, "ข้อมูลยังไม่ครบ — ตรวจสอบช่องสีแดง หรือกด «✓ ตรงตามรูป»");
       }
     }
 
@@ -1205,11 +1200,72 @@
       const q = normAlphaNum(raw); if (q.length < 2) return [];
       return entries.filter(e => e.po.toLowerCase().includes(q) || e.items.some(i => normAlphaNum(i.code).includes(q))).slice(0, 8).map(e => ({ entry: e, code: e.items[0]?.code || "" }));
     }
+
+    /* V23.2: แสดง รหัสสินค้า, PO, LOT, สี, SIZE, PCS ในดรอปดาวน์ค้นหา */
     function renderSearchSuggest() {
-      const box = document.getElementById("searchSuggestBox"), raw = document.getElementById("sackSearch").value.trim();
-      const matches = getSearchCodeMatches(raw);
-      if (!matches.length) { box.classList.remove("open"); return; }
-      box.innerHTML = matches.map(m => `<button type="button" class="suggest-item" onclick="selectEntry('${m.entry.id}');document.getElementById('searchSuggestBox').classList.remove('open');"><div><b>${escapeHtml(m.code)}</b> · ${escapeHtml(m.entry.po)}</div><span class="suggest-badge">${m.entry.status === "verified" ? "ตรวจแล้ว" : "รอตรวจ"}</span></button>`).join("");
+      const box = document.getElementById("searchSuggestBox");
+      const inp = document.getElementById("sackSearch");
+      if (!box || !inp) return;
+
+      const raw = inp.value.trim();
+      const q = normAlphaNum(raw);
+      if (!q || q.length < 2 || !entries.length) {
+        box.classList.remove("open");
+        box.innerHTML = "";
+        return;
+      }
+
+      const pool = activeSheetFilter === "__ALL__"
+        ? entries
+        : entries.filter(e => e.sheetName === activeSheetFilter);
+
+      const matches = [];
+      for (const e of pool) {
+        const info = analyzeEntry(e);
+        for (const it of (e.items || [])) {
+          const hay = [e.sheetName, e.po, it.code, it.lot, it.color, it.size, it.pcs]
+            .map(v => normAlphaNum(v)).join("|");
+          if (hay.includes(q)) {
+            matches.push({ entry: e, item: it, info });
+            if (matches.length >= 12) break;
+          }
+        }
+        if (matches.length >= 12) break;
+      }
+
+      if (!matches.length) {
+        box.classList.remove("open");
+        box.innerHTML = "";
+        return;
+      }
+
+      box.innerHTML = matches.map(({ entry: e, item: it, info }) => {
+        const lotVal = (it.lot && String(it.lot).trim()) ? String(it.lot).trim() : "ไม่ระบุ";
+        const colorVal = (it.color && String(it.color).trim()) ? String(it.color).trim() : "-";
+        const sizeVal = (it.size && String(it.size).trim()) ? String(it.size).trim() : "-";
+        const pcsVal = (it.pcs && String(it.pcs).trim()) ? String(it.pcs).trim() : "-";
+        const mixTotal = info.isMix ? ` (รวม ${info.totalPcs})` : "";
+        const done = e.status === "verified";
+
+        return `
+          <button type="button" class="suggest-item" onclick="selectEntry('${e.id}');document.getElementById('searchSuggestBox').classList.remove('open');">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:0.84rem;font-weight:800;color:#0f172a;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span>${escapeHtml(it.code || "-")}</span>
+                <span style="font-weight:600;color:#475569;">· ${escapeHtml(e.po || "-")}</span>
+                ${e.sheetName ? `<span class="sheet-badge">${escapeHtml(e.sheetName)}</span>` : ""}
+              </div>
+              <div class="v23-suggest-meta">
+                <span class="v23-suggest-tag">LOT: <strong>${escapeHtml(lotVal)}</strong></span>
+                <span class="v23-suggest-tag">สี: <strong>${escapeHtml(colorVal)}</strong></span>
+                <span class="v23-suggest-tag">SIZE: <strong>${escapeHtml(sizeVal)}</strong></span>
+                <span class="v23-suggest-tag">PCS: <strong>${escapeHtml(pcsVal)}${escapeHtml(mixTotal)}</strong></span>
+              </div>
+            </div>
+            <span class="suggest-badge ${done ? "done" : ""}">${done ? "ตรวจแล้ว" : "รอตรวจ"}</span>
+          </button>
+        `;
+      }).join("");
       box.classList.add("open");
     }
 
@@ -1347,6 +1403,7 @@
       if (_geminiRunning || !lastPhotoDataUrl) return false;
       const apiKey = (document.getElementById("geminiApiKey")?.value || localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
       if (!apiKey) { alert("กรุณาวาง Gemini API Key ก่อนครับ"); return false; }
+      setSearchingBanner("✨ กำลังค้นหาและอ่านด้วย Gemini AI...");
       _geminiRunning = true;
       const btn = document.getElementById("btnGeminiOcr"); if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังอ่าน..."; }
       try {
